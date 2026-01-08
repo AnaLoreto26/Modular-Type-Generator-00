@@ -1,0 +1,877 @@
+
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <title>Modular Type Generator</title>
+  <style>
+
+    button,
+input,
+select,
+textarea {
+  all: unset;
+}
+
+    
+
+    @font-face {
+  font-family: "Neue M";
+src: url("fonts/NeueRegradeMedium.otf") ;
+
+}
+
+   @font-face {
+  font-family: "PP B";
+  src: url("fonts/PPFraktionSans-Bold.otf") ;
+}
+
+   @font-face {
+  font-family: "PP R";
+  src: url("fonts/PPFraktionSans-Light.otf") ;
+}
+
+/* BODY E CONTROLS */
+body {
+  display: flex;
+  flex-direction: row;
+  margin: 2rem;
+  font-family: "PP R";
+}
+
+.esquerda{
+   position: fixed;
+}
+
+#signature {
+  position: fixed;
+  top: 3.5rem;       /* distância do topo */
+  right: 2rem;     /* distância da direita */
+  color: #565656;  /* cinza */
+  font-family: "PP R";
+  font-size: 0.8rem;
+  user-select: none;  /* impede seleção do texto */
+  pointer-events: none; /* não interfere em cliques */
+  z-index: 1000;    /* fica acima de outros elementos */
+}
+
+#controls {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding-right: 8em;
+  border-right: 1px solid black;
+  margin-top: 2em;
+  height: 73vh;
+  width: 60%;
+  padding-bottom: 1rem;
+}
+
+#control1, #control2 {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+#control1 {
+  margin-top: auto; /* empurra para o fundo do flex container */
+}
+
+/* HEADERS */
+h1 {
+  font-family: "Neue M";
+  font-size: 1.5rem;
+  margin-bottom: 2em;
+}
+
+h2 {
+  font-family: "PP B";
+  font-size: 1em;
+  margin: 0;
+  padding-bottom: 0.8em;
+}
+
+/* LABELS E INPUTS */
+label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.size-label input,
+.color-lable input,
+.shape-lable select {
+  vertical-align: middle;
+margin-bottom: 5px;
+}
+
+
+.size-label input {
+  margin-left: 2.5rem; /* gap a meio do lable e input */
+}
+
+.color-lable input {
+  margin-left: 2rem; /* gap a meio do lable e input */
+
+}
+
+.shape-lable select {
+
+  margin-left: 1.5rem; /* gap a meio do lable e input */
+}
+
+
+.color-lable {
+  margin-right: 3em;
+    margin-bottom: 5px;
+}
+
+/* SHAPE LABEL HOVER */
+
+
+/* SLIDERS */
+.size-input {
+  display: inline-block;
+  margin: 0;
+  height: 30px;
+}
+
+input[type="range"] {
+  width: 100%;
+  appearance: none;
+  background: transparent;
+}
+
+input[type="range"]::-webkit-slider-runnable-track {
+  height: 1px;
+  background: #000;
+}
+
+input[type="range"]::-moz-range-track {
+  height: 1px;
+  background: #000;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #000;
+  margin-top: -5px;
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #000;
+  border: none;
+}
+/*----------------------------*/
+
+
+
+/* COLOR PICKER */
+input[type="color"] {
+  -webkit-appearance: none;
+  border: none;
+  width: 50px;
+  height: 12px;
+  cursor: pointer;
+  padding: 0;
+}
+
+input[type="color"]::-moz-color-swatch {
+  border: none;
+  border-radius: 4px;
+}
+
+input[type="color"]::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+
+/* TEXT INPUT */
+#textInput {
+  all: unset;
+  font-family: "PP R";
+  font-size: 1rem;
+  border-bottom: 1px solid #000;
+  padding: 2px 0;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* EXPORT BUTTONS */
+#exportControls {
+  position: fixed;
+  bottom: 1rem;
+  right: 1rem;
+  display: flex;
+  gap: 1rem;
+  padding: 2em 2em;
+}
+
+#exportControls button {
+  padding: 0.5rem 0.5rem;
+  border-bottom: 1px solid black;
+  cursor: pointer;
+  transition: background 0.25s ease, color 0.25s ease;
+  font-family: "PP B";
+}
+
+#exportControls button:hover {
+  background: #EDE9E9;
+}
+
+/* SVG */
+svg {
+  margin-top: 3rem;
+  margin-left: 3rem;
+  padding: 4rem;
+  width: 65%;
+ 
+   margin-left: auto;
+}
+
+
+
+  </style>
+</head>
+
+<body>
+
+ <div id="signature">Ana Loreto  @2025  v.0</div>
+
+ <div class="esquerda">
+  <h1> MODULAR TYPE GENERATOR</h1>
+
+    
+ <div id="controls">
+
+  <!-- LAYER 1 -->
+  <div id="control2">
+    <div class="um">
+      <h2>Layer 1</h2>
+
+      <label class="size-label">Size
+        <input type="range" id="shapeSize" min="1" max="30" value="25" class="size-input">
+      </label>
+
+      <label class="color-lable">Color
+        <input type="color" id="shapeColor" value="#F50000">
+      </label>
+
+      <label class="shape-lable"><span>Shape</span>
+        <select id="shape">
+          <option value="circle">● Circle</option>
+          <option value="square">■ Square</option>
+          <option value="line">❚ V line</option>
+          <option value="hline">▂ H Line</option>
+          <option value="diag1">/ Diagonal 1</option>
+          <option value="diag2">\ Diagonal 2</option>
+          <option value="x">X Cross</option>
+          <option value="dots4">⠶ Dots</option>
+          <option value="vline2">═ H Lines</option>
+          <option value="hline2">‖ V Lines</option>
+        </select>
+      </label>
+    </div>
+
+    <!-- LAYER 2 -->
+    <div class="dois">
+      <h2>Layer 2</h2>
+
+      <label class="size-label">Size
+        <input type="range" id="overlaySize" min="1" max="30" value="10" class="size-input">
+      </label>
+
+      <label class="color-lable">Color
+        <input type="color" id="overlayColor" value="#ffffff">
+      </label>
+
+      <label class="shape-lable"><span>Shape</span>
+        <select id="overlayShape">
+          <option value="square">■ Square</option>
+          <option value="circle">● Circle</option>
+          <option value="line">❚ V line</option>
+          <option value="hline">▂H Line</option>
+          <option value="diag1">/ Diagonal 1</option>
+          <option value="diag2">\Diagonal 2</option>
+          <option value="x">X Cross</option>
+          <option value="dots4">⠶ Dots</option>
+          <option value="vline2">═ V Lines</option>
+          <option value="hline2">‖H Lines</option>
+          <option value="none">◌ None</option>
+        </select>
+      </label>
+    </div>
+  </div>
+
+  <!-- CONTROL 1 (FIXO NO FUNDO) -->
+  <div id="control1">
+    <div>
+      <strong>Text</strong><br>
+      <input type="text" id="textInput" value="I LOVE   TYPE" maxlength="50">
+    </div>
+
+    <div>
+      <strong>Scale</strong><br> <br>
+      <label>
+        <input type="range" id="scaleInput" min="10" max="35" value="15">
+      </label>
+    </div>
+  </div>
+</div>
+
+</div>
+
+  <svg id="canvas" width="270" height="300"></svg>
+
+<div id="exportControls">
+  <button id="saveSVG">Salvar SVG</button>
+  <button id="savePNG">Salvar PNG</button>
+</div>
+
+
+
+
+  <script>
+    
+    const letras = {
+      'A': [
+  [3, 1], [4, 1], [5, 1],
+  [2, 2], [6, 2],
+  [2, 3], [6, 3],
+  [1, 4], [7, 4],
+  [1, 5], [7, 5],
+  [1, 6], [2, 6], [3, 6], [4, 6], [5, 6], [6, 6], [7, 6],
+  [1, 7], [7, 7],
+  [1, 8], [7, 8],
+  [1, 9], [7, 9],
+],
+
+  'B': [
+  // coluna esquerda
+  [1, 1], [1, 2], [1, 3], [1, 4], [1, 5],
+  [1, 6], [1, 7], [1, 8], [1, 9],
+
+  // topo
+  [2, 1], [3, 1], [4, 1], [5, 1], [6, 1],
+
+  // meio
+  [2, 5], [3, 5], [4, 5], [5, 5], [6, 5],
+
+  // base
+  [2, 9], [3, 9], [4, 9], [5, 9], [6, 9],
+
+  // lado direito superior
+  [7, 2], [7, 3], [7, 4],
+
+  // lado direito inferior
+  [7, 6], [7, 7], [7, 8],
+], 
+
+'C': [
+  // coluna esquerda
+  [1, 3], [1, 4], [1, 5], [1, 6], [1, 7],
+  [2, 2], [2, 8],
+  [3, 1], [3, 9],[4, 1], [4, 9], [5, 1], [5, 9],[6, 1], [6, 9],[7, 1], [7, 9],
+], 
+
+  'D': [
+  // coluna esquerda
+  [1, 1], [1, 2], [1, 3], [1, 4], [1, 5], [1, 6], [1, 7], [1, 8], [1, 9], 
+  [2, 1], [2, 9], [3, 1], [3, 9],   [4, 1], [4, 9],   [5, 1], [5, 9],  
+  [6, 2], [6, 8], 
+  [7, 3], [7, 4],  [7, 5], [7, 6],  [7, 7],
+],
+
+'E': [
+    [2, 1], [3, 1], [4, 1], [5, 1], [6, 1],
+    [1, 2], [1, 3], [1, 4],
+    [1, 5], [2, 5], [3, 5], [4, 5], [5, 5],
+    [1, 6], [1, 7], [1, 8],
+    [2, 9], [3, 9], [4, 9], [5, 9], [6, 9],
+],
+
+ 'F': [
+
+ [1, 1], [1, 2], [1, 3], [1, 4], [1, 5], [1, 6], [1, 7], [1, 8], [1, 9], 
+ [2, 1], [2, 5], [3, 1], [3, 5],  [4, 1], [4, 5],  [5, 1], [5, 5], [6, 1], [6, 5], [7, 1], 
+],
+
+ 'G': [
+
+  [1, 2], [1, 3], [1, 4], [1, 5], [1, 6], [1, 7], [1, 8],
+  [2, 1], [2, 9], [3, 1], [3, 9],   [4, 1], [4, 9],   [5, 1], [5, 9], [6, 1], [6, 9], 
+  [5, 5], [6, 5],
+  [7, 5], [7, 6],  [7, 7], [7, 8], 
+],
+
+  'H': [
+
+  [1, 1], [1, 2], [1, 3], [1, 4], [1, 5], [1, 6], [1, 7], [1, 8], [1, 9], 
+  [2, 5], [3, 5],  [4, 5], [5, 5], [6, 5],
+  [7, 1], [7, 2], [7, 3], [7, 4], [7, 5], [7, 6], [7, 7], [7, 8], [7, 9], 
+ 
+],
+
+  'I': [
+
+  [1, 1], [1, 9],[2, 1], [2, 9], [3, 1], [3, 9],  [4, 1],   [4, 2], [4, 3], [4, 4], [4, 5], [4, 6], [4, 7],  [4, 8],  [4, 9],  [5, 1], [5, 9], [6, 1], [6, 9], [7, 1], [7, 9], 
+
+],
+
+  'J': [
+
+   [3, 1], [4, 1], [5, 1], [6, 1], [7, 1],
+   [7, 1], [7, 2], [7, 3], [7, 4], [7, 5], [7, 6], [7, 7], [7, 8],  
+   [1, 7], [2, 8],    [3, 9], [4, 9], [5, 9], [6, 9],
+ 
+],
+
+  'H': [
+
+  [1, 1], [1, 2], [1, 3], [1, 4], [1, 5], [1, 6], [1, 7], [1, 8], [1, 9], 
+  [2, 5], [3, 5],  [4, 5], [5, 5], [6, 5],
+  [7, 1], [7, 2], [7, 3], [7, 4], [7, 5], [7, 6], [7, 7], [7, 8], [7, 9], 
+ 
+],
+
+'K': [
+
+  [1, 1], [1, 2], [1, 3], [1, 4], [1, 5], [1, 6], [1, 7], [1, 8], [1, 9], 
+  [2, 5], [3, 5],   [4, 4], [5, 3], [6, 2], [7, 1],   [4, 6], [5, 7], [6, 8], [7, 9],
+ 
+ 
+],
+
+  'L': [
+
+  [1, 1], [1, 2], [1, 3], [1, 4], [1, 5], [1, 6], [1, 7], [1, 8], [1, 9], 
+  [2, 9], [3, 9], [4, 9], [5, 9], [6, 9],[7, 9], 
+],
+
+  'M': [
+
+  [1, 1], [1, 2], [1, 3], [1, 4], [1, 5], [1, 6], [1, 7], [1, 8], [1, 9], 
+  [7, 1], [7, 2], [7, 3], [7, 4], [7, 5], [7, 6], [7, 7], [7, 8], [7, 9], 
+  [2, 2], [6, 2], [3, 3], [5, 3],[4, 4] , 
+],
+
+  'N': [
+
+  [1, 1], [1, 2], [1, 3], [1, 4], [1, 5], [1, 6], [1, 7], [1, 8], [1, 9], 
+  [7, 1], [7, 2], [7, 3], [7, 4], [7, 5], [7, 6], [7, 7], [7, 8], [7, 9], 
+  [2, 2], [3, 3], [3, 4], [4, 5], [5, 6] , [5, 7] , [6, 8] , 
+],
+
+  'O': [
+
+  [1, 2], [1, 3], [1, 4], [1, 5], [1, 6], [1, 7], [1, 8], [1, 9], 
+  [7, 2], [7, 3], [7, 4], [7, 5], [7, 6], [7, 7], [7, 8], [7, 9], 
+  [2, 1], [3, 1], [4, 1], [5, 1], [6, 1], [2, 9], [3, 9], [4, 9], [5, 9], [6, 9],
+],
+
+  'O': [
+
+  [1, 2], [1, 3], [1, 4], [1, 5], [1, 6], [1, 7], [1, 8], 
+  [7, 2], [7, 3], [7, 4], [7, 5], [7, 6], [7, 7], [7, 8], 
+  [2, 1], [3, 1], [4, 1], [5, 1], [6, 1], [2, 9], [3, 9], [4, 9], [5, 9], [6, 9],
+],
+
+  'P': [
+
+  [1, 1], [1, 2], [1, 3], [1, 4], [1, 5], [1, 6], [1, 7], [1, 8], [1, 9], 
+  [2, 5], [3, 5],  [4, 5], [5, 5], [6, 5],
+ [2, 1], [3, 1],  [4, 1], [5, 1], [6, 1],
+ [7, 2], [7, 3], [7, 4], 
+ 
+],
+
+  'Q': [
+
+  [1, 2], [1, 3], [1, 4], [1, 5], [1, 6], [1, 7], [1, 8], 
+  [7, 2], [7, 3], [7, 4], [7, 5], [7, 6], [7, 7], [7, 9], 
+  [2, 1], [3, 1], [4, 1], [5, 1], [6, 1], [2, 9], [3, 9], [4, 9], [5, 9], 
+  [5, 7],  [6, 8],
+],
+
+'R': [
+    [1, 1], [2, 1], [3, 1], [4, 1], [5, 1], [6, 1],
+    [1, 2], [7, 2],
+    [1, 3], [7, 3],
+    [1, 4], [7, 4],
+    [1, 5], [2, 5], [3, 5], [4, 5], [5, 5], [6, 5],
+    [1, 6], [4, 6],
+    [1, 7], [5, 7],
+    [1, 8], [6, 8],
+    [1, 9], [7, 9],
+],
+
+'S': [
+    [2, 1], [3, 1], [4, 1], [5, 1], [6, 1],
+    [1, 2],
+    [1, 3],
+    [1, 4], [2, 4],
+    [3, 5], [4, 5], [5, 5],
+    [6, 6], [7, 6],
+    [7, 7],
+    [1, 8], [7, 8],
+    [2, 9], [3, 9], [4, 9], [5, 9], [6, 9],
+],
+
+'T': [
+    [1, 1], [2, 1], [3, 1], [4, 1], [5, 1], [6, 1], [7, 1],
+    [4, 2], [4, 3], [4, 4], [4, 5], [4, 6], [4, 7], [4, 8], [4, 9],
+],
+
+
+'U': [
+    [1, 1], [7, 1],
+    [1, 2], [7, 2],
+    [1, 3], [7, 3],
+    [1, 4], [7, 4],
+    [1, 5], [7, 5],
+    [1, 6], [7, 6],
+    [1, 7], [7, 7],
+    [2, 8], [6, 8],
+    [3, 9], [4, 9], [5, 9],
+],
+
+'V': [
+    [1, 1], [7, 1],
+    [1, 2], [7, 2],
+    [1, 3], [7, 3],
+    [1, 4], [7, 4],
+    [2, 5], [6, 5],
+    [2, 6], [6, 6],
+    [3, 7], [5, 7],
+    [3, 8], [5, 8],
+    [4, 9],
+],
+'W': [
+    [1, 1], [7, 1],
+    [1, 2], [7, 2],
+    [1, 3], [7, 3],
+    [1, 4], [7, 4],
+    [1, 5], [4, 5], [7, 5],
+    [1, 6], [4, 6], [7, 6],
+    [1, 7], [3, 7], [5, 7], [7, 7],
+    [2, 8], [6, 8], [7, 8],
+    [1, 9], [7, 9],
+],
+
+'X': [
+    [1, 1], [7, 1],
+    [1, 2], [7, 2],
+    [2, 3], [6, 3],
+    [3, 4], [5, 4],
+    [4, 5],
+    [3, 6], [5, 6],
+    [2, 7], [6, 7],
+    [1, 8], [7, 8],
+    [1, 9], [7, 9],
+],
+
+'Y': [
+    [1, 1], [7, 1],
+    [1, 2], [7, 2],
+    [2, 3], [6, 3],
+    [3, 4], [5, 4],
+    [4, 5], [4, 6], [4, 7], [4, 8], [4, 9],
+],
+
+'Z': [
+    [2, 1], [3, 1], [4, 1], [5, 1], [6, 1], [7, 1],
+    [7, 2],
+    [6, 3],
+    [5, 4],
+    [4, 5],
+    [3, 6],
+    [2, 7],
+    [1, 8],
+    [1, 9], [2, 9], [3, 9], [4, 9], [5, 9], [6, 9], [7, 9],
+],
+
+      // Adicionar mais letras aqui
+    };
+
+    const svg = document.getElementById('canvas');
+    const shapeInput = document.getElementById('shape');
+    const shapeSizeInput = document.getElementById('shapeSize');
+    const shapeColorInput = document.getElementById('shapeColor');
+    const overlayShapeInput = document.getElementById('overlayShape');
+    const overlaySizeInput = document.getElementById('overlaySize');
+    const overlayColorInput = document.getElementById('overlayColor');
+const maxCanvasWidth = svg.clientWidth; // width do canvas
+//const textInput = document.getElementById('textInput');
+const scaleInput = document.getElementById('scaleInput');
+
+const saveSVGButton = document.getElementById('saveSVG');
+const savePNGButton = document.getElementById('savePNG');
+
+  let unitSize = 30;
+
+    const cols = 9;
+
+function drawElement(type, size, color, centerX, centerY, cellY) {
+
+  if (type === 'square') {
+    const half = size / 2;
+    const rect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+    rect.setAttribute('x', centerX - half);
+    rect.setAttribute('y', centerY - half);
+    rect.setAttribute('width', size);
+    rect.setAttribute('height', size);
+    rect.setAttribute('fill', color);
+    svg.appendChild(rect);
+
+  } else if (type === 'circle') {
+    const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    circle.setAttribute('cx', centerX);
+    circle.setAttribute('cy', centerY);
+    circle.setAttribute('r', size / 2);
+    circle.setAttribute('fill', color);
+    svg.appendChild(circle);
+
+  } else if (type === 'line') {
+    // linha vertical
+    const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+    line.setAttribute('x1', centerX);
+    line.setAttribute('y1', cellY);
+    line.setAttribute('x2', centerX);
+    line.setAttribute('y2', cellY + unitSize);
+    line.setAttribute('stroke', color);
+    line.setAttribute('stroke-width', size);
+    svg.appendChild(line);
+
+  } else if (type === 'hline') {
+    // linha horizontal
+    const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+    line.setAttribute('x1', centerX - unitSize / 2);
+    line.setAttribute('y1', centerY);
+    line.setAttribute('x2', centerX + unitSize / 2);
+    line.setAttribute('y2', centerY);
+    line.setAttribute('stroke', color);
+    line.setAttribute('stroke-width', size);
+    svg.appendChild(line);
+
+  } else if (type === 'diag1') {
+    // diagonal /
+    const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+    line.setAttribute('x1', centerX - unitSize / 2);
+    line.setAttribute('y1', centerY + unitSize / 2);
+    line.setAttribute('x2', centerX + unitSize / 2);
+    line.setAttribute('y2', centerY - unitSize / 2);
+    line.setAttribute('stroke', color);
+    line.setAttribute('stroke-width', size);
+    svg.appendChild(line);
+
+  } else if (type === 'diag2') {
+    // diagonal \
+    const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+    line.setAttribute('x1', centerX - unitSize / 2);
+    line.setAttribute('y1', centerY - unitSize / 2);
+    line.setAttribute('x2', centerX + unitSize / 2);
+    line.setAttribute('y2', centerY + unitSize / 2);
+    line.setAttribute('stroke', color);
+    line.setAttribute('stroke-width', size);
+    svg.appendChild(line);
+  }
+
+  else if (type === 'x') {
+  const offset = unitSize / 2;
+
+  const l1 = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+  l1.setAttribute('x1', centerX - offset);
+  l1.setAttribute('y1', centerY - offset);
+  l1.setAttribute('x2', centerX + offset);
+  l1.setAttribute('y2', centerY + offset);
+
+  const l2 = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+  l2.setAttribute('x1', centerX - offset);
+  l2.setAttribute('y1', centerY + offset);
+  l2.setAttribute('x2', centerX + offset);
+  l2.setAttribute('y2', centerY - offset);
+
+  [l1, l2].forEach(l => {
+    l.setAttribute('stroke', color);
+    l.setAttribute('stroke-width', size);
+    svg.appendChild(l);
+  });
+}
+
+else if (type === 'dots4') {
+  const d = unitSize / 4;
+  const r = size / 2;
+
+  [
+    [-d, -d],
+    [ d, -d],
+    [-d,  d],
+    [ d,  d],
+  ].forEach(([dx, dy]) => {
+    const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    c.setAttribute('cx', centerX + dx);
+    c.setAttribute('cy', centerY + dy);
+    c.setAttribute('r', r);
+    c.setAttribute('fill', color);
+    svg.appendChild(c);
+  });
+}
+
+else if (type === 'hline2') {
+  const gap = unitSize / 4;
+
+  [-gap, gap].forEach(offsetY => {
+    const l = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+    l.setAttribute('x1', centerX - unitSize / 2);
+    l.setAttribute('y1', centerY + offsetY);
+    l.setAttribute('x2', centerX + unitSize / 2);
+    l.setAttribute('y2', centerY + offsetY);
+    l.setAttribute('stroke', color);
+    l.setAttribute('stroke-width', size);
+    svg.appendChild(l);
+  });
+}
+
+else if (type === 'vline2') {
+  const gap = unitSize / 4;
+
+  [-gap, gap].forEach(offsetX => {
+    const l = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+    l.setAttribute('x1', centerX + offsetX);
+    l.setAttribute('y1', centerY - unitSize / 2);
+    l.setAttribute('x2', centerX + offsetX);
+    l.setAttribute('y2', centerY + unitSize / 2);
+    l.setAttribute('stroke', color);
+    l.setAttribute('stroke-width', size);
+    svg.appendChild(l);
+  });
+}
+
+}
+
+function draw() {
+  unitSize = parseInt(scaleInput.value);
+
+  const shape = shapeInput.value;
+  const shapeSize = parseInt(shapeSizeInput.value);
+  const shapeColor = shapeColorInput.value;
+
+  const overlayShape = overlayShapeInput.value;
+  const overlaySize = parseInt(overlaySizeInput.value);
+  const overlayColor = overlayColorInput.value;
+
+  const text = textInput.value.toUpperCase();
+
+  svg.innerHTML = '';
+
+  const letterWidth = cols * unitSize;
+  const lettersPerRow = Math.max(1, Math.floor(maxCanvasWidth / letterWidth));
+
+  // Padding baseado no maior shape para não cortar nada
+  const padding = Math.ceil(Math.max(shapeSize, overlaySize) / 2);
+
+  // Número de linhas
+  const totalRows = Math.ceil(text.length / lettersPerRow);
+
+  // Altura de cada linha (unitSize * 10 + padding extra)
+  const lineHeight = unitSize * 10;
+
+  Array.from(text).forEach((char, i) => {
+    const grid = letras[char];
+    if (!grid) return;
+
+    const colIndex = i % lettersPerRow;
+    const rowIndex = Math.floor(i / lettersPerRow);
+
+    grid.forEach(([col, row]) => {
+      // Offset com padding aplicado
+      const offsetX = colIndex * letterWidth + padding;
+      const offsetY = rowIndex * lineHeight + padding;
+
+      // Centraliza cada shape dentro da célula
+      const cellCenterX = offsetX + (col - 0.5) * unitSize;
+      const cellCenterY = offsetY + (row - 0.5) * unitSize;
+
+      drawElement(shape, shapeSize, shapeColor, cellCenterX, cellCenterY, cellCenterY);
+
+      if (overlayShape !== 'none') {
+        drawElement(overlayShape, overlaySize, overlayColor, cellCenterX, cellCenterY, cellCenterY);
+      }
+    });
+  });
+
+  // Ajusta tamanho do SVG incluindo padding
+  svg.setAttribute('width', Math.min(maxCanvasWidth, lettersPerRow * letterWidth) + padding * 2);
+  svg.setAttribute('height', totalRows * lineHeight + padding * 2);
+}
+
+
+
+    shapeInput.addEventListener('change', draw);
+    shapeSizeInput.addEventListener('input', draw);
+    shapeColorInput.addEventListener('input', draw);
+    overlayShapeInput.addEventListener('change', draw);
+    overlaySizeInput.addEventListener('input', draw);
+    overlayColorInput.addEventListener('input', draw);
+    textInput.addEventListener('input', draw);
+scaleInput.addEventListener('input', draw);
+
+saveSVGButton.addEventListener('click', () => {
+  const serializer = new XMLSerializer();
+  const svgString = serializer.serializeToString(svg);
+
+  const blob = new Blob([svgString], { type: 'image/svg+xml;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'modular-type.svg';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+
+  URL.revokeObjectURL(url);
+});
+
+savePNGButton.addEventListener('click', () => {
+
+  const serializer = new XMLSerializer();
+  const svgString = serializer.serializeToString(svg);
+
+  const svgBlob = new Blob([svgString], { type: 'image/svg+xml;charset=utf-8' });
+  const url = URL.createObjectURL(svgBlob);
+
+  const img = new Image();
+
+  img.onload = () => {
+    const canvas = document.createElement('canvas');
+   canvas.width = svg.getBoundingClientRect().width;
+canvas.height = svg.getBoundingClientRect().height;
+
+    const ctx = canvas.getContext('2d');
+    ctx.drawImage(img, 0, 0);
+
+    URL.revokeObjectURL(url);
+
+    const pngUrl = canvas.toDataURL('image/png');
+
+    const a = document.createElement('a');
+    a.href = pngUrl;
+    a.download = 'modular-type.png';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+  };
+
+  img.src = url;
+});
+
+    draw();
+  </script>
+</body>
+</html>
+
